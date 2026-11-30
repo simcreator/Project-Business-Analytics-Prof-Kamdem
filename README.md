@@ -1,45 +1,68 @@
-# Data sources and dictionary
+# Link Prediction for AI/Data-Science Career Pathways
 
-## 1. Public network (used for all network results)
+BUS 445 Advanced Business Analytics, Fall 2026, Professor Bruno Kamdem
+Term Group Project, Topic 9
 
-Zachary's karate club network (Zachary, 1977). Ties between 34 members of a university karate club, recorded before the club split into two factions. It is loaded with `networkx.karate_club_graph()`, so no download is needed.
+**Team:** Jasnoor Singh (Team Leader), Sarthak Bector, Muhammad Haider, Matthew D. Tuohy
 
-| Field | Type | Description |
-|---|---|---|
-| node id | string | K01 to K34 (renumbered from NetworkX's 0 to 33) |
-| group | category | Faction the member joined after the split: "Mr. Hi" or "Officer" |
-| edge | pair of ids | A tie of social interaction outside club meetings |
+## Summary
 
-Citation: Zachary, W. W. (1977). An information flow model for conflict and fission in small groups. *Journal of Anthropological Research, 33*(4), 452–473. https://doi.org/10.1086/jar.33.4.3629752
+Career-services offices could recommend networking and mentoring connections instead of leaving them to chance. We build a social network, describe it with centrality and community measures, and compare similarity scores (Jaccard, common neighbors, Adamic-Adar) with two supervised classifiers (decision tree, kNN) for predicting which ties will form.
 
-## 2. Our survey, Round 1 (attitude toward AI)
+**Data.** Our Round 1 survey (20 students) measured attitudes toward AI but did not collect connections. The network analysis therefore runs on a public, cited social network: Zachary's (1977) karate club network (34 members, 78 ties), which ships with NetworkX. The same code runs on our own survey edge list with `--data survey` once those files exist.
 
-File: `processed/round1_ai_attitude.csv`. Collected by the team; consent statement at the start of the survey; names removed.
+## Setup
 
-| Field | Type | Description |
-|---|---|---|
-| id | string | Anonymous respondent ID, P01 to P20 |
-| ai_is_bad_rating | integer 1 to 5 | Agreement with "AI is bad" (5 = strongest agreement) |
+Tested with Python 3.13. Exact package versions are pinned in `requirements.txt` so the numbers in the report reproduce.
 
-## 3. Our survey, Round 2 (connections, not yet collected)
+```bash
+git clone https://github.com/simcreator/Project-Business-Analytics-Prof-Kamdem.git
+cd Project-Business-Analytics-Prof-Kamdem
+pip install -r requirements.txt
+```
 
-To run the pipeline on our own network, add these files and run `python src/pipeline.py --data survey`.
+## Run
 
-`processed/nodes.csv`
+```bash
+python src/survey_round1.py      # Round 1 survey summary and chart
+python src/pipeline.py           # full network pipeline (about 10 seconds)
+```
 
-| Field | Type | Description |
-|---|---|---|
-| id | string | Anonymous ID |
-| group | category | Major or other grouping attribute |
+Or open `notebooks/final_analysis.ipynb` in JupyterLab and run all cells.
 
-`processed/edges.csv`
+All randomness uses seed 1975, so results reproduce exactly. Outputs are written to `results/` (CSV and JSON tables) and `figures/` (PNG).
 
-| Field | Type | Description |
-|---|---|---|
-| source | string | ID of the person reporting the tie |
-| target | string | ID of the person named |
+## Repository structure
 
-## Privacy rules
+```
+.
+├── README.md                  setup, run instructions, method summary
+├── requirements.txt           Python packages
+├── data/
+│   ├── README.md              data sources, access, data dictionary
+│   ├── raw/                   raw survey exports with names (never committed)
+│   └── processed/
+│       └── round1_ai_attitude.csv   anonymized Round 1 ratings
+├── src/
+│   ├── pipeline.py            network construction, SNA, link prediction, figures
+│   └── survey_round1.py       Round 1 descriptive analysis
+├── notebooks/
+│   └── final_analysis.ipynb   both scripts, run step by step
+├── results/                   output tables
+├── figures/                   output charts
+└── report/
+    └── BUS445_Final_Report_Topic9.docx   final report
+```
 
-- Raw exports with names go in `raw/`, which `.gitignore` excludes. They are never committed.
-- The name-to-ID key is kept offline by the survey lead and deleted at the end of the project.
+## Method
+
+1. **Ingestion and network construction.** Undirected graph; each node carries a `group` attribute (the faction each karate club member joined).
+2. **Descriptive analysis.** Density, average degree, clustering, diameter; degree, betweenness, closeness, eigenvector centrality; Louvain communities and modularity.
+3. **Features.** Common neighbors, Jaccard, Adamic-Adar, preferential attachment, same group, same community.
+4. **Models.** Jaccard baseline, common neighbors, Adamic-Adar (unsupervised); decision tree (`max_depth` 1 to 5) and kNN (`k` 3, 5, 7, 9), tuned by 5-fold cross-validation on training pairs.
+5. **Evaluation.** 20 repeated splits. Each split hides 25% of ties; every feature, including communities, is computed on the training graph with those ties removed, so no test information leaks into the features. Metrics: ROC AUC (primary), precision at 5, precision, recall, F1.
+6. **Inference.** `recommend(G, person)` returns a person's top 5 suggested connections.
+
+## Privacy
+
+No names enter this repository. Round 1 respondents are stored as P01 to P20. The karate club data is public and already anonymized.
