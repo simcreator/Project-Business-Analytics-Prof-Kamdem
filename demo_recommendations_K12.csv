@@ -1,0 +1,6 @@
+recommended,common_neighbors,jaccard,adamic_adar
+K13,1,0.5,0.3607
+K18,1,0.5,0.3607
+K22,1,0.5,0.3607
+K05,1,0.3333,0.3607
+K11,1,0.3333,0.3607

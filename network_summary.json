@@ -1,0 +1,12 @@
+{
+  "nodes": 34,
+  "edges": 78,
+  "density": 0.13903743315508021,
+  "average_degree": 4.588235294117647,
+  "average_clustering": 0.5706384782076823,
+  "connected_components": 1,
+  "diameter": 5,
+  "louvain_communities": 4,
+  "modularity_louvain": 0.4276718952043627,
+  "modularity_actual_groups": 0.39143756676224206
+}

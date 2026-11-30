@@ -1,0 +1,3 @@
+model,auc_gain_vs_jaccard,p_at_5_gain_vs_jaccard
+Decision tree,0.1201,0.0637
+kNN,0.1735,0.073

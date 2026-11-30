@@ -1,0 +1,7 @@
+# exact versions used to produce the reported results (tested with Python 3.13)
+networkx==3.7
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+matplotlib==3.11.2
+jupyterlab

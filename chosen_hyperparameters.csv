@@ -1,0 +1,41 @@
+rep,model,max_depth,knn__n_neighbors
+0,Decision tree,3.0,
+0,kNN,,3.0
+1,Decision tree,4.0,
+1,kNN,,7.0
+2,Decision tree,3.0,
+2,kNN,,3.0
+3,Decision tree,4.0,
+3,kNN,,5.0
+4,Decision tree,2.0,
+4,kNN,,3.0
+5,Decision tree,2.0,
+5,kNN,,7.0
+6,Decision tree,3.0,
+6,kNN,,7.0
+7,Decision tree,5.0,
+7,kNN,,5.0
+8,Decision tree,3.0,
+8,kNN,,9.0
+9,Decision tree,3.0,
+9,kNN,,5.0
+10,Decision tree,3.0,
+10,kNN,,7.0
+11,Decision tree,5.0,
+11,kNN,,7.0
+12,Decision tree,3.0,
+12,kNN,,5.0
+13,Decision tree,3.0,
+13,kNN,,7.0
+14,Decision tree,2.0,
+14,kNN,,7.0
+15,Decision tree,2.0,
+15,kNN,,9.0
+16,Decision tree,2.0,
+16,kNN,,5.0
+17,Decision tree,3.0,
+17,kNN,,5.0
+18,Decision tree,3.0,
+18,kNN,,5.0
+19,Decision tree,4.0,
+19,kNN,,5.0
