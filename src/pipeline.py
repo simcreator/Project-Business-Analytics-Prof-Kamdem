@@ -162,6 +162,7 @@ def metrics(y, score, pred, cand, cand_score):
 # ---------------------------------------------------------------------------
 def evaluate(G):
     rng = np.random.default_rng(SEED)
+    rng_guess = np.random.default_rng(SEED + 1)    # separate, so other results are unchanged
     # sorted, so the seeded shuffles pick the same pairs on every run
     # (NetworkX returns non-edges in hash order, which changes between runs)
     all_edges = sorted(tuple(sorted(e)) for e in G.edges())
@@ -202,6 +203,11 @@ def evaluate(G):
                           ("Adamic-Adar", "adamic_adar")]:
             res = metrics(y, test[col], (test[col] > 0).astype(int), cand, cand[col])
             records.append({"rep": rep, "model": name, **res})
+
+        # random guess as a reference point
+        guess, cand_guess = rng_guess.random(len(y)), rng_guess.random(len(cand))
+        res = metrics(y, guess, (guess >= 0.5).astype(int), cand, cand_guess)
+        records.append({"rep": rep, "model": "Random guess", **res})
 
         # supervised classifiers, tuned by 5-fold CV on training pairs only
         cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)

@@ -24,8 +24,10 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
-python src/survey_round1.py      # Round 1 survey summary and chart
-python src/pipeline.py           # full network pipeline (about 10 seconds)
+python src/survey_round1.py      # Round 1 survey summary and chart (Table 2)
+python src/survey_round2.py      # Round 2 network and advice-link prediction (Tables 3-6, Figures 2-3)
+python src/demo_survey.py "Computer Science" M2 M4   # live demo (Table 7)
+python src/pipeline.py           # karate club validation (Table 8, about 10 seconds)
 ```
 
 Or open `notebooks/final_analysis.ipynb` in JupyterLab and run all cells.
@@ -42,10 +44,13 @@ All randomness uses seed 1975, so results reproduce exactly. Outputs are written
 │   ├── README.md              data sources, access, data dictionary
 │   ├── raw/                   raw survey exports with names (never committed)
 │   └── processed/
-│       └── round1_ai_attitude.csv   anonymized Round 1 ratings
+│       ├── round1_ai_attitude.csv   anonymized Round 1 ratings
+│       └── round2_connections.csv   anonymized Round 2 answers (add before running Round 2)
 ├── src/
-│   ├── pipeline.py            network construction, SNA, link prediction, figures
-│   └── survey_round1.py       Round 1 descriptive analysis
+│   ├── survey_round1.py       Round 1 descriptive analysis
+│   ├── survey_round2.py       Round 2 network and advice-link prediction
+│   ├── demo_survey.py         live demo: rank contacts for a new student
+│   └── pipeline.py            karate club validation
 ├── notebooks/
 │   └── final_analysis.ipynb   both scripts, run step by step
 ├── results/                   output tables
@@ -53,6 +58,8 @@ All randomness uses seed 1975, so results reproduce exactly. Outputs are written
 └── report/
     └── BUS445_Final_Report_Topic9.docx   final report
 ```
+
+**Round 2 data.** `survey_round2.py` and `demo_survey.py` read `data/processed/round2_connections.csv` (format in `data/README.md`). Add the anonymized Round 2 export there before running them; the scripts stop with a clear message if it is missing.
 
 ## Method
 

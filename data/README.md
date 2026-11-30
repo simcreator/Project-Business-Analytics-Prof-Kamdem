@@ -21,23 +21,17 @@ File: `processed/round1_ai_attitude.csv`. Collected by the team; consent stateme
 | id | string | Anonymous respondent ID, P01 to P20 |
 | ai_is_bad_rating | integer 1 to 5 | Agreement with "AI is bad" (5 = strongest agreement) |
 
-## 3. Our survey, Round 2 (connections, not yet collected)
+## 3. Our survey, Round 2 (who students know and would ask for career advice)
 
-To run the pipeline on our own network, add these files and run `python src/pipeline.py --data survey`.
-
-`processed/nodes.csv`
+File: `processed/round2_connections.csv`, one row per student. Names of students are replaced with S01 to S25 and the six peer contacts with M1 to M6 before the file is added.
 
 | Field | Type | Description |
 |---|---|---|
-| id | string | Anonymous ID |
-| group | category | Major or other grouping attribute |
-
-`processed/edges.csv`
-
-| Field | Type | Description |
-|---|---|---|
-| source | string | ID of the person reporting the tie |
-| target | string | ID of the person named |
+| id | string | Anonymous student ID, S01 to S25 |
+| survey_date | date | Date the student answered |
+| major | string | Student's major |
+| knows_M1 ... knows_M6 | 0 / 1 | 1 if the student knows that contact |
+| advice_M1 ... advice_M6 | 0 / 1 | 1 if the student would ask that contact for career advice |
 
 ## Privacy rules
 
