@@ -12,11 +12,23 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+# project folder: the parent of src/ when run from the repo,
+# otherwise the folder the script sits in (so it also runs as a single file)
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent if HERE.name == "src" else HERE
 (ROOT / "results").mkdir(exist_ok=True)
 (ROOT / "figures").mkdir(exist_ok=True)
 
-df = pd.read_csv(ROOT / "data" / "processed" / "round1_ai_attitude.csv")
+# Round 1 ratings, P01 to P20 (same values as data/processed/round1_ai_attitude.csv)
+ROUND1 = {"P01": 5, "P02": 2, "P03": 4, "P04": 5, "P05": 3, "P06": 4, "P07": 5,
+          "P08": 1, "P09": 4, "P10": 5, "P11": 4, "P12": 2, "P13": 5, "P14": 4,
+          "P15": 3, "P16": 5, "P17": 4, "P18": 5, "P19": 4, "P20": 1}
+
+csv = ROOT / "data" / "processed" / "round1_ai_attitude.csv"
+if csv.exists():
+    df = pd.read_csv(csv)
+else:
+    df = pd.DataFrame({"id": list(ROUND1), "ai_is_bad_rating": list(ROUND1.values())})
 r = df["ai_is_bad_rating"]
 
 # classify each rating: 4-5 negative view of AI, 3 neutral, 1-2 positive

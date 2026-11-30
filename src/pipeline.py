@@ -30,7 +30,10 @@ from sklearn.tree import DecisionTreeClassifier
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(__file__).resolve().parents[1]
+# project folder: the parent of src/ when run from the repo,
+# otherwise the folder the script sits in (so it also runs as a single file)
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent if HERE.name == "src" else HERE
 OUT = ROOT / "results"
 FIG = ROOT / "figures"
 OUT.mkdir(exist_ok=True)
