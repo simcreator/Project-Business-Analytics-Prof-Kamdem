@@ -1,0 +1,26 @@
+id,survey_date,major,knows_M1,knows_M2,knows_M3,knows_M4,knows_M5,knows_M6,advice_M1,advice_M2,advice_M3,advice_M4,advice_M5,advice_M6
+S01,2026-11-27,Computer Science,1,0,1,1,0,0,1,0,1,0,0,0
+S02,2026-11-27,Business Administration,0,1,1,0,1,0,0,1,0,0,1,0
+S03,2026-11-27,Mechanical Engineering,1,1,0,1,0,1,1,0,0,1,0,0
+S04,2026-11-27,Psychology,0,1,0,0,1,1,0,1,0,0,1,0
+S05,2026-11-27,Biology,1,0,0,1,0,0,1,0,0,1,0,0
+S06,2026-11-27,Economics,0,1,1,1,0,0,0,1,1,0,0,0
+S07,2026-11-27,Computer Science,1,0,0,0,1,0,1,0,0,0,1,0
+S08,2026-11-27,Mathematics,0,0,1,1,0,1,0,0,1,0,0,1
+S09,2026-11-27,Business Administration,0,1,0,1,1,0,0,1,0,0,1,0
+S10,2026-11-27,Mechanical Engineering,1,1,1,0,0,0,1,0,1,0,0,0
+S11,2026-11-27,Psychology,0,0,1,0,1,1,0,0,0,0,1,0
+S12,2026-11-27,Biology,1,0,0,1,0,0,1,0,0,0,0,0
+S13,2026-11-28,Economics,0,1,1,0,1,0,0,1,0,0,1,0
+S14,2026-11-28,Computer Science,1,1,0,1,0,1,1,1,0,1,0,0
+S15,2026-11-28,Mathematics,0,0,0,1,1,0,0,0,0,1,0,0
+S16,2026-11-28,Business Administration,0,1,1,1,0,0,0,1,1,0,0,0
+S17,2026-11-28,Mechanical Engineering,1,0,1,0,0,1,1,0,1,0,0,1
+S18,2026-11-28,Psychology,0,1,0,1,1,0,0,1,0,1,0,0
+S19,2026-11-28,Biology,1,0,1,0,0,0,1,0,1,0,0,0
+S20,2026-11-28,Economics,0,1,0,1,0,1,0,1,0,0,0,1
+S21,2026-11-28,Computer Science,1,1,0,0,1,0,1,0,0,0,1,0
+S22,2026-11-28,Mathematics,0,0,1,1,0,0,0,0,1,1,0,0
+S23,2026-11-28,Business Administration,0,1,1,0,1,1,0,1,0,0,1,0
+S24,2026-11-28,Mechanical Engineering,1,0,0,1,0,0,1,0,0,1,0,0
+S25,2026-11-28,Psychology,0,1,0,0,1,0,0,1,0,0,1,0

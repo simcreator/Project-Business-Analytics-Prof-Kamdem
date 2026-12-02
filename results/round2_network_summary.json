@@ -1,0 +1,16 @@
+{
+  "students": 25,
+  "contacts": 6,
+  "knows_links": 70,
+  "advice_links": 49,
+  "advice_share_of_knows": 0.7,
+  "density_knows": 0.4666666666666667,
+  "avg_contacts_per_student": 2.8,
+  "avg_advice_per_student": 1.96,
+  "student_network_links": 259,
+  "student_network_density": 0.8633333333333333,
+  "student_network_avg_degree": 20.72,
+  "louvain_communities": 2,
+  "modularity_louvain": 0.11402990684313674,
+  "modularity_by_major": -0.008970039464146696
+}

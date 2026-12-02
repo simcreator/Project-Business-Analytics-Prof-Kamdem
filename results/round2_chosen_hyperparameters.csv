@@ -1,0 +1,10 @@
+model,variable,value,times_chosen
+Decision tree,max_depth,1.0,1
+Decision tree,max_depth,2.0,3
+Decision tree,max_depth,3.0,6
+Decision tree,max_depth,4.0,4
+Decision tree,max_depth,5.0,6
+kNN,knn__n_neighbors,3.0,4
+kNN,knn__n_neighbors,5.0,2
+kNN,knn__n_neighbors,7.0,6
+kNN,knn__n_neighbors,9.0,8

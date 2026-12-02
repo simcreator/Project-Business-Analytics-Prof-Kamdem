@@ -28,6 +28,7 @@ python src/survey_round1.py      # Round 1 survey summary and chart (Table 2)
 python src/survey_round2.py      # Round 2 network and advice-link prediction (Tables 3-6, Figures 2-3)
 python src/demo_survey.py "Computer Science" M2 M4   # live demo (Table 7)
 python src/pipeline.py           # karate club validation (Table 8, about 10 seconds)
+python bus445_all_in_one.py      # Round 1, Round 2 and the demo in one file (the code in the report's appendix)
 ```
 
 Or open `notebooks/final_analysis.ipynb` in JupyterLab and run all cells.
@@ -39,6 +40,7 @@ All randomness uses seed 1975, so results reproduce exactly. Outputs are written
 ```
 .
 ├── README.md                  setup, run instructions, method summary
+├── bus445_all_in_one.py       Round 1, Round 2 and demo in one file (report appendix)
 ├── requirements.txt           Python packages
 ├── data/
 │   ├── README.md              data sources, access, data dictionary
@@ -59,7 +61,7 @@ All randomness uses seed 1975, so results reproduce exactly. Outputs are written
     └── BUS445_Final_Report_Topic9.docx   final report
 ```
 
-**Round 2 data.** `survey_round2.py` and `demo_survey.py` read `data/processed/round2_connections.csv` (format in `data/README.md`). Add the anonymized Round 2 export there before running them; the scripts stop with a clear message if it is missing.
+**Round 2 data.** The anonymized Round 2 answers are in `data/processed/round2_connections.csv` (format in `data/README.md`) and, with the same values, inside `bus445_all_in_one.py`. `src/survey_round2.py` and `src/demo_survey.py` run Parts 2 and 3 of that file.
 
 ## Method
 
